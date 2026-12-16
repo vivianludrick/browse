@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The "Personal" mesh gradient (DESIGN.md §2.2): linear base + three soft radial blobs. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="54" android:startY="0" android:endX="54" android:endY="108"
+                android:startColor="#FFDDC1E7" android:endColor="#FFF5CBBA" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="8" android:centerY="44" android:gradientRadius="70"
+                android:startColor="#FFF9BCBB" android:endColor="#00F9BCBB" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="100" android:centerY="6" android:gradientRadius="74"
+                android:startColor="#FFD1C8F2" android:endColor="#00D1C8F2" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="106" android:centerY="72" android:gradientRadius="64"
+                android:startColor="#FFC9E5F7" android:endColor="#00C9E5F7" />
+        </aapt:attr>
+    </path>
+</vector>

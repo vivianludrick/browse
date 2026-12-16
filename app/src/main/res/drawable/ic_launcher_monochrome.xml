@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed icon (Android 13+): single colour, pill and lines cut out of the front card. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#80000000"
+        android:pathData="M39,29h22a10,10 0 0 1 10,10v22a10,10 0 0 1 -10,10h-22a10,10 0 0 1 -10,-10v-22a10,10 0 0 1 10,-10z" />
+    <path android:fillColor="#FF000000" android:fillType="evenOdd"
+        android:pathData="M48,37h22a11,11 0 0 1 11,11v22a11,11 0 0 1 -11,11h-22a11,11 0 0 1 -11,-11v-22a11,11 0 0 1 11,-11z
+                          M48,64.5h22a4.5,4.5 0 0 1 0,9h-22a4.5,4.5 0 0 1 0,-9z
+                          M46.5,46h18a2,2 0 0 1 0,4h-18a2,2 0 0 1 0,-4z" />
+</vector>

@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------- Gradle / Kotlin
+.gradle/
+**/build/
+.kotlin/
+# Gradle wrapper JAR is committed on purpose (gradle/wrapper/gradle-wrapper.jar).
+!gradle/wrapper/gradle-wrapper.jar
+
+# ------------------------------------------------------------- Machine-local config
+# SDK path and other per-machine settings; never commit.
+local.properties
+# mise per-developer overrides (mise.toml itself is shared).
+mise.local.toml
+.mise.local.toml
+
+# ---------------------------------------------------------------------- Secrets
+# Signing keys and their passwords. Release signing must come from CI / local env.
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+signing.properties
+secrets.properties
+google-services.json
+# Environment files
+.env
+.env.*
+
+# ------------------------------------------------------------- Build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+# Native builds
+.externalNativeBuild/
+.cxx/
+
+# --------------------------------------------------------- Local artefacts
+# Device screenshots, Perfetto traces, profiling captures (large, personal).
+/captures/
+*.perfetto-trace
+*.trace
+*.hprof
+*.log
+
+# Baseline profiles under app/src/main/generated/ ARE committed: they ship with the app.
+
+# --------------------------------------------------------------------- IDEs
+*.iml
+.idea/
+*.ipr
+*.iws
+.vscode/
+.fleet/
+
+# ---------------------------------------------------------------------- OS
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# ---------------------------------------------------------- Claude Code (local)
+.claude/scheduled_tasks.lock
+.claude/settings.local.json

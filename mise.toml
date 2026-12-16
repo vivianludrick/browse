@@ -1,0 +1,101 @@
+[tools]
+java = "corretto-17"
+
+[env]
+APP_ID = "com.vivianludrick.browse"
+APK = "app/build/outputs/apk/debug/app-debug.apk"
+
+# ---------------------------------------------------------------- build
+[tasks.build]
+description = "Build the debug APK"
+run = "android build '?:app:assembleDebug'"
+
+[tasks.compile]
+description = "Fast Kotlin compile check (no APK packaging)"
+run = "./gradlew :app:compileDebugKotlin --quiet"
+
+[tasks.check-engine]
+description = "Fail if UI code bypasses the engine contract (see docs/ENGINE.md). URLUtil/MimeTypeMap are engine-neutral utilities and allowed."
+run = '''
+violations=$(grep -rnE '^import (android\.webkit|androidx\.webkit|org\.mozilla\.geckoview|com\.vivianludrick\.browse\.engine\.[a-z]+\.)' app/src/main/kotlin \
+  | grep -v 'data/AppContainer.kt' \
+  | grep -vE 'import android\.webkit\.(URLUtil|MimeTypeMap)$' || true)
+if [ -n "$violations" ]; then
+  echo "Engine boundary violations (only data/AppContainer.kt may name an engine):" >&2
+  echo "$violations" >&2; exit 1
+fi
+if grep -qE 'webkit|geckoview|compose' engine/api/build.gradle.kts; then
+  echo "engine/api must not depend on an engine library or Compose" >&2; exit 1
+fi
+echo "Engine boundary OK"
+'''
+
+[tasks.compose-reports]
+description = "Compose compiler stability/skippability reports → app/build/compose_compiler/"
+run = "./gradlew :app:compileReleaseKotlin -PcomposeReports --rerun-tasks --quiet && ls app/build/compose_compiler"
+
+[tasks.baseline-profile]
+description = "Generate the baseline profile on the connected phone (takes a few minutes)"
+depends = ["require-device"]
+run = "./gradlew :app:generateProfileBaselineProfile"
+
+[tasks.test]
+description = "Run JVM unit tests"
+run = "./gradlew :app:testDebugUnitTest"
+
+[tasks.test-device]
+description = "Run instrumented UI tests on the connected device"
+depends = ["require-device"]
+run = "./gradlew :app:connectedDebugAndroidTest"
+
+[tasks.clean]
+description = "Delete build outputs"
+run = "./gradlew clean"
+
+# --------------------------------------------------------------- device
+[tasks.devices]
+description = "List connected devices"
+run = "adb devices -l"
+
+[tasks.connect]
+description = "Pair a physical device over Wi-Fi (scan the QR code on the phone)"
+run = "~/.local/bin/android-connect"
+
+[tasks.require-device]
+description = "Fail unless a physical device is connected"
+hide = true
+run = '''
+if ! adb devices | awk 'NR>1 && $2=="device"' | grep -q .; then
+  echo "No device connected. Run: mise run connect" >&2; exit 1
+fi
+'''
+
+[tasks.run]
+description = "Build, install and launch on the connected device"
+depends = ["require-device"]
+run = "android run --activity=$APP_ID.MainActivity '?:app'"
+
+[tasks.run-profile]
+description = "Install & launch the optimized (R8, non-debuggable) build: use this to judge animation smoothness"
+depends = ["require-device"]
+run = "./gradlew :app:installProfile --quiet && adb shell am start -n $APP_ID/.MainActivity"
+
+[tasks.logs]
+description = "Tail logcat for the app process"
+depends = ["require-device"]
+run = "adb logcat --pid=$(adb shell pidof -s $APP_ID)"
+
+[tasks.screenshot]
+description = "Capture the device screen to captures/"
+depends = ["require-device"]
+run = "mkdir -p captures && android screen capture --output=captures/screen-$(date +%H%M%S).png"
+
+[tasks.layout]
+description = "Dump the current UI hierarchy as JSON"
+depends = ["require-device"]
+run = "android layout"
+
+[tasks.uninstall]
+description = "Uninstall the app (wipes its data, including seeded sample data)"
+depends = ["require-device"]
+run = "adb uninstall $APP_ID"
